@@ -1,3 +1,16 @@
+10.54.7 Release notes (2026-05-06)
+=============================================================
+
+### Bug Fixes
+
+* Fix compilation with Xcode 26.4 by updating realm-core to include fix for invalid `std::is_pod` specializations in the S2 geometry library.
+
+### Compatibility
+
+* Realm Studio: 15.0.0 or later.
+* APIs are backwards compatible with all previous releases in the 10.x.y series.
+* Xcode: 16.3.0-26.4.
+
 10.54.6 Release notes (2025-10-15)
 =============================================================
 
