@@ -4,7 +4,7 @@ import PackageDescription
 import Foundation
 
 let coreVersion = Version("14.14.0")
-let cocoaVersion = Version("10.54.7")
+let cocoaVersion = Version("10.54.8-xcode27.0")
 
 #if compiler(>=6)
 let swiftVersion = [SwiftVersion.version("6")]
@@ -161,7 +161,7 @@ let package = Package(
             targets: ["RealmSwift"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/zalt-digital/realm-core.git", exact: "14.14.0-xcode26.4")
+        .package(url: "https://github.com/zalt-digital/realm-core.git", exact: "14.14.0-xcode27.0")
     ],
     targets: [
       .target(

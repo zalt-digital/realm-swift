@@ -523,11 +523,14 @@ extension Projection: _ObservedResultsValue { }
     }
     /// Stores a type safe query used for filtering the Results. This is mutually exclusive
     /// to the `filter` parameter.
-    @State public var `where`: ((Query<ResultType>) -> Query<Bool>)? {
-        willSet {
+    public var `where`: ((Query<ResultType>) -> Query<Bool>)? {
+        get { whereQuery }
+        set {
+            whereQuery = newValue
             storage.filter = newValue?(Query()).predicate
         }
     }
+    @State private var whereQuery: ((Query<ResultType>) -> Query<Bool>)?
     /// :nodoc:
     @State public var sortDescriptor: SortDescriptor? {
         willSet {
@@ -727,11 +730,14 @@ extension Projection: _ObservedResultsValue { }
     }
     /// Stores a type safe query used for filtering the SectionedResults. This is mutually exclusive
     /// to the `filter` parameter.
-    @State public var `where`: ((Query<ResultType>) -> Query<Bool>)? {
-        willSet {
+    public var `where`: ((Query<ResultType>) -> Query<Bool>)? {
+        get { whereQuery }
+        set {
+            whereQuery = newValue
             storage.filter = newValue?(Query()).predicate
         }
     }
+    @State private var whereQuery: ((Query<ResultType>) -> Query<Bool>)?
     /// :nodoc:
     @State public var sortDescriptors: [SortDescriptor] = [] {
         willSet {
